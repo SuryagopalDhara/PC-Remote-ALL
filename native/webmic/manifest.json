@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "PC Remote \u2022 Web mic",
+  "version": "1.9.0",
+  "description": "Use the connected phone for new microphone requests on this Meet or Zoom web tab. Click the toolbar button to start or stop.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAj+jUEhWvmLvFVK/qK1O9WSkc7k4bl+KbLAtDJVXlcI2TPtoLSO35ikEnLn8WFdzzQxhkJ82+VE/2ITOGawryiVpNXaxMuURbrB0+uLjRpOHCZwSzeHhZ7qyWuFavBIstipPQSDr3ewrrgmPK31zwL3Ft2mSKOBmMw1EScDle3EqMssdjQ8iN/asIU1F2PlFPd8FLhwsS+wGAukznO+XOHyG8ncJbQSXEhncXBvzRRD3HjQINRMIE2ztFi6AHR04jCEEqK2xeLSgXw7pIPmWVcppqbZhl0eVbReOJHfufDxHR9InNXFn0y7zZFQQvMdcztT+f2nk/81zQNroi5YIv1wIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "https://zoom.us/wc/*",
+    "https://*.zoom.us/wc/*"
+  ],
+  "action": {
+    "default_title": "PC Remote \u2022 Connect or stop the web mic"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://zoom.us/wc/*",
+        "https://*.zoom.us/wc/*"
+      ],
+      "js": [
+        "relay.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "in.sursite.pcremote",
+  "description": "PC Remote web microphone link",
+  "path": "PCRemote.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://ehjogakcaehnlbgpocombkapbmokioie/"
+  ]
+}

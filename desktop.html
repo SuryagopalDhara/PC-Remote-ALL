@@ -1,0 +1,216 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<title>PC Remote · Receiver</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0d1112;color:#eff3ef;font:14px "Segoe UI",Arial,sans-serif;--a:#aff386;--panel:#181e1f;--line:#2c3232;--soft:#a6b1ae;color-scheme:dark}
+button,input{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;min-height:39px;padding:0 15px;font-weight:600;background:#272e2e;border-radius:12px;border:1px solid #373e3c;transition:filter .16s}button:hover{filter:brightness(1.19)}button:active{transform:scale(.98)}button:focus-visible,input:focus{outline:2px solid var(--a);outline-offset:2px}svg{width:20px;height:20px;flex:none}main{max-width:1070px;margin:auto;padding:0 clamp(20px,4.3vw,47px) 20px}.row,header,nav,.brand,.ico,footer,.label,.pill{display:flex;align-items:center;gap:11px}header{justify-content:space-between;height:84px;border-bottom:1px solid #252b2c;margin-bottom:26px}.brand{font-weight:700;font-size:21px;letter-spacing:-.9px}.brand>svg{color:var(--a);width:30px;height:30px}.brand small{font-size:12px;color:var(--soft);font-weight:500;letter-spacing:0;border-left:1px solid #3a4241;padding:3px 0 3px 12px;margin-left:2px}nav{gap:4px}nav button{color:var(--soft);background:none;border:1px solid transparent;font-size:13px}nav button.sel{border-color:#344139;color:var(--a);background:#1c2820}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,37px);letter-spacing:-1.45px;line-height:1.14;margin:16px 0 6px;overflow-wrap:anywhere}h2{font-size:18px;letter-spacing:-.5px;margin-bottom:15px}h3{font-size:14px;letter-spacing:-.18px}p{color:var(--soft);line-height:1.5;font-size:13px;margin-top:3px}.hero{position:relative;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 78% 48%,#314d37,transparent 47%),linear-gradient(110deg,#202f27,#14231f);border:1px solid #344c3c;padding:26px 31px;min-height:225px}.hero>div{position:relative;z-index:1;max-width:58%}.hero p{font-size:14px;color:#c7d5ca}.pill{width:max-content;background:#314d35;color:var(--a);padding:6px 11px;font-size:12px;font-weight:600;border-radius:24px;gap:7px}.pill:before,.led{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor}.hero .row{margin-top:22px}.primary{background:var(--a);color:#152015;border-color:transparent}.hero button:not(.primary){background:#23322a;border-color:#425548}.art{width:46%;height:114%;position:absolute;right:0;top:-7%}.below{display:grid;grid-template-columns:1.05fr 1fr;gap:19px;margin-top:19px}article{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:22px 24px;min-width:0}.label{font-size:12px;color:var(--soft);font-weight:500;margin:6px 0 0}.spread{justify-content:space-between}.mono{font:600 16px Consolas,monospace;letter-spacing:1px}.ico{width:40px;height:40px;background:#28332b;color:var(--a);border-radius:12px;justify-content:center;flex:none}.entry{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px solid var(--line)}.entry:last-child{padding-bottom:0}.entry>div:not(.ico){flex:1;min-width:0}.entry strong{display:block;margin-top:3px}.entry p{font-size:12.5px;overflow-wrap:anywhere}.toggle{position:relative;background:#3a4142;border:0;width:41px;min-height:24px;flex:none;border-radius:20px;padding:0}.toggle:before{content:'';position:absolute;left:4px;top:4px;width:16px;height:16px;background:#ced6d5;border-radius:50%;transition:transform .2s}.toggle.on{background:var(--a)}.toggle.on:before{background:#142217;transform:translateX(17px)}footer{color:#9fa9a8;font-size:12px;gap:7px;padding-top:18px}footer svg{width:15px;height:15px;color:var(--a)}.ghost{background:none;border:0;color:var(--a);padding:0 2px;min-height:26px;font-size:13px}.grow{flex:1}.key{padding:11px 14px;margin-top:14px;background:#101617;border:1px solid #29312e;border-radius:13px}.key b{font-size:19px;letter-spacing:2px}.pop{position:fixed;inset:0;background:#050909ba;z-index:5;display:grid;place-items:center;backdrop-filter:blur(6px)}.pop:empty{display:none}.pop article{width:min(440px,95%);padding:27px;max-height:90vh;overflow:auto}.pop input{background:#0f1516;border:1px solid #324139;border-radius:12px;display:block;padding:12px;margin:12px 0;width:100%}.pop .row{margin-top:20px;justify-content:flex-end}.error{color:#ffb69e}.title{margin:10px 0 23px}.warn{color:#ffcb9f;background:#543b28}.hint{padding:4px 10px;border-radius:10px;background:#242d29;font-size:12px;font-weight:500;color:var(--a)}.note{margin:14px auto;padding:14px 19px;border-radius:12px;background:#333125;color:#ffe2ae}.steps{counter-reset:steps}.steps .entry:before{counter-increment:steps;content:counter(steps);color:var(--a);width:32px;height:32px;line-height:32px;text-align:center;border-radius:50%;background:#28352e;font-weight:700}
+@media(max-width:730px){.brand small,nav svg{display:none}.below{grid-template-columns:1fr}header{height:68px;margin-bottom:17px}nav button{padding:0 9px}.hero{padding:18px;min-height:195px}.hero .row{gap:5px}.hero button{padding:0 10px;font-size:13px}.art{right:-3%}.hero>div{max-width:65%}}
+@media(max-width:535px){header{flex-wrap:wrap;height:auto;padding:15px 0}.art{display:none}.hero>div{max-width:100%}}
+body{font:15px "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--soft:#b6c1bb;-webkit-text-size-adjust:100%}
+p,.entry p,nav button,.ghost{font-size:14px;line-height:1.46}
+h3{font-size:15px}
+.brand{letter-spacing:-.65px}h1{letter-spacing:-.95px}.brand small,.pill,footer{font-size:13px}
+header{height:76px;margin-bottom:22px}nav button{padding:0 13px}
+.hero h1{margin-top:13px}.hero{padding:24px 29px}.hero p{max-width:455px;font-size:15px}
+.entry{padding:12px 0}.entry h3{overflow-wrap:anywhere}
+footer{gap:12px;flex-wrap:wrap;padding-top:12px}.ghost{min-height:32px}
+button:disabled{cursor:default;opacity:.48;filter:none}
+.stageHead{margin-bottom:22px}.stageHead h1{margin:0}
+.stage16{display:grid;grid-template-columns:1.9fr 1fr;gap:16px;align-items:stretch}
+.view16{display:flex;flex-direction:column;gap:16px}
+.view16 h2{margin:0}.audio16{display:grid;gap:16px}.audio16 article{display:flex;flex-direction:column;align-items:start}
+.audio16 p{flex:1;margin:0 0 13px}.audio16 h2{margin-bottom:9px}
+.meter16{border-radius:5px;overflow:hidden;background:#0b100f;height:5px;margin-bottom:18px;width:100%}
+.meter16 i{display:block;width:0;background:var(--a);height:100%;transition:width .09s}
+.screen16{position:relative;background:#080c0b;aspect-ratio:16/9;display:grid;place-items:center;flex:1;overflow:hidden;text-align:center;border-radius:13px}
+.screen16>div{width:78%;margin:auto}.screen16 svg{color:var(--a);width:40px;height:40px;margin-bottom:13px}
+.screen16 canvas{background:#000;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.clean16 .screen16{inset:0;position:fixed;z-index:12;background:black;aspect-ratio:auto;border-radius:0}
+.clean16{overflow:hidden}
+.note16{display:flex;align-items:center;gap:12px;padding:16px 2px;color:var(--a)}.note16 p{margin:0}
+.alert16{background:#1d3025;border-radius:16px;padding:8px 20px;margin:0 0 16px}
+@media(max-width:955px){.brand small{display:none}nav button{padding:0 9px}main{padding-inline:22px}article{padding:18px}}
+@media(max-width:810px){nav svg{display:none}nav button{font-size:13px}.hero>div{max-width:63%}.stage16{grid-template-columns:1fr}.audio16{grid-template-columns:1fr 1fr}.screen16{min-height:220px}.art{width:38%}.hero{padding:16px}}
+@media(max-width:635px){header{height:auto;flex-wrap:wrap;padding:12px 0;gap:8px}nav{flex-wrap:wrap}nav button{padding:0 6px}.audio16{grid-template-columns:1fr}.hero>div{max-width:100%}.art{display:none}.stageHead{flex-wrap:wrap}}
+ .stage16>*{min-width:0}.view16{gap:12px}.stage16{grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr)}.stage16 article{padding:22px}.stage16 .screen16{min-width:0;max-width:100%;min-height:160px;flex:1 1 auto}.actions17{flex-wrap:wrap;gap:8px}.ch17{display:flex;gap:9px;align-items:center}.ch17 svg{color:var(--a);width:19px;height:19px}.ch17 i{width:8px;height:8px;border-radius:50%;background:var(--a)}#obsUrl{width:0;min-width:0;flex:1;margin:0;padding:7px 10px;font-size:13px;user-select:text}.obs17 .row{gap:12px;margin:7px 0}.obs17{border-top:1px solid #39453c;padding-top:12px}.obs17 p{font-size:13px}.note16 p{flex:1}.stage16 .clean16 .screen16,.clean16 .stage16 .screen16{width:100%;height:100%;max-width:none}
+@media(max-width:810px){.stage16{grid-template-columns:1fr}.stage16 article{padding:16px}}
+.pad17{margin-top:16px;padding:13px 19px;border-radius:16px;border:1px solid #354d38;background:#17271e;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.pad17 b{color:var(--a)}.pad17 p{margin:3px 0 0;font-size:13px}.pad17 strong{margin-left:auto;max-width:38%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.pad17 span{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}.setup18{padding:10px 0 4px;color:var(--a);width:100%;font-size:14px}.setup18 p{margin:9px 0}.setup18 summary{cursor:pointer}.setup18 + .ghost,.setup18 .ghost{padding-left:0;font-size:13px}.state18{color:var(--soft)}.view16 .row.actions17{align-items:center}.screen16>div p{max-width:340px;margin:auto}.stage16 .audio16 article{gap:4px}.meter16{margin-bottom:8px} @media(min-width:811px){.stage16{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr)}} </style>
+<main><header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor"><rect x="1" y="1" width="13" height="13" rx="4"/><circle cx="24.4" cy="7.5" r="6.5"/><rect x="1" y="18" width="13" height="13" rx="4"/><path d="M18 17l13 7-6 1-3 6z"/></svg>PC Remote<small>Receiver</small></div><nav></nav></header><div id="root"></div><footer></footer></main><div class="pop"></div>
+<script>
+const session16='__NATIVE_SESSION__'
+const shapes={Studio:'M3 6h12v12H3zM15 10l6-4v12l-6-4',Overview:'M3 3h7v7H3zM14 3h7v7H14zM3 14h7v7H3zM14 14h7v7H14z',Preferences:'M3 6h4m5 0h9M3 18h10m5 0h3M8 4h4v4H8zM13 16h4v4h-4z',Guide:'M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20M9 9a3 3 0 1 1 5 2.5l-2 2v.6M12 17h.1',shield:'M12 2l8 3v6q0 6-8 11Q4 17 4 11V5zM8.8 11l2 2 4.6-5',lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3',link:'M10 14l4-4m-6-1-4 4a5 5 0 0 0 7 7l4-4m1-1 4-4a5 5 0 0 0-7-7l-4 4',wifi:'M2 8q10-9 20 0M5 12q7-6 14 0M8.5 16q3.5-3 7 0M12 20h.1',desktop:'M2 4h20v13H2zM12 17v3M8 21h8',music:'M9 17V6l11-2v12M9 17a3 3 0 1 0-3 3q3 0 3-3M20 16a3 3 0 1 0-3 3q3 0 3-3',power:'M12 2v9M7 5a9 9 0 1 0 10 0',eye:'M2 12Q12-2 22 12Q12 26 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',arrow:'M4 12h16m-6-6 6 6-6 6'}
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+shapes[k]+'"/></svg>'
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const art='<svg class="art" viewBox="0 0 370 235"><defs><linearGradient id="screen" x2=".9" y2="1"><stop stop-color="#809b60"/><stop offset=".4" stop-color="#283d2c"/><stop offset="1" stop-color="#0c1816"/></linearGradient><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#bbc6b4"/><stop offset="1" stop-color="#506158"/></linearGradient></defs>'+Array.from({length:14},(_,i)=>'<circle cx="183" cy="113" r="'+(66+11*i)+'" stroke="#b8f98e" opacity=".11" fill="none"/>').join('')+'<ellipse cx="187" cy="193" rx="137" ry="11" fill="#08100e" opacity=".56"/><g transform="translate(53 40)"><rect x="7" width="217" height="143" rx="11" stroke="#799280" stroke-width="1.5" fill="#101413"/><rect x="14" y="7" width="203" height="125" rx="6" fill="url(#screen)"/>'+Array.from({length:35},(_,i)=>'<path d="M14 '+(64+i*1.9)+'C74 '+(-20+i*1.9)+' 129 '+(178-i*2.7)+' 217 '+(43+i*.7)+'" stroke="#bcf78f" opacity="'+(.32+.6*i/36)+'" fill="none" stroke-width=".8"/>').join('')+'<path d="M7 140h217l22 8H-16z" fill="#738076"/><path d="M-16 148h262q-3 7-12 7H-3q-10 0-13-7" fill="url(#metal)"/><rect x="95" y="148" width="42" height="3" rx="2" fill="#39453e"/></g><g transform="translate(234 68) rotate(7 33 64)"><rect x="1" y="2" width="70" height="134" rx="13" fill="#829485"/><rect width="68" height="134" rx="13" stroke="#bfccbf" fill="#0b1010"/><rect x="4" y="4" width="60" height="126" rx="10" fill="#192822"/><rect x="24" y="7" width="20" height="5" rx="3" fill="#090e0e"/><rect x="9" y="22" width="50" height="34" rx="7" fill="#b1ee87"/><path d="M27 42q7-7 14 0M24 38q10-10 20 0m-10 7h1" stroke="#20341d" stroke-width="2" fill="none" stroke-linecap="round"/>'+[0,1,2,3,4,5].map(i=>'<rect x="'+(9+i%2*26)+'" y="'+(62+Math.floor(i/2)*19)+'" width="23" height="16" rx="4" fill="#364a3f"/>').join('')+'</g></svg>'
+let tab='Overview',s={},prev='',visible=false
+function entry(ic,title,sub,side=''){return '<div class="entry">'+(ic?'<span class="ico">'+icon(ic)+'</span>':'')+'<div><h3>'+esc(title)+'</h3><p>'+esc(sub)+'</p></div>'+side+'</div>'}
+const toggle=(key,title,sub,ic)=>entry(ic,title,sub,'<button aria-label="'+title+'" aria-pressed="'+s[key]+'" class="toggle '+(s[key]?'on':'')+'" onclick="act(\''+key+'\')"></button>')
+const start=()=>toggle('Start','Start with Windows','Run in the tray at sign-in','power')
+const sync=()=>toggle('Media','Now playing','Share song titles and artwork','music')
+const apps=()=>toggle('Apps','App profiles','Share the active app name for shortcuts','Overview')
+function nav(x){tab=x;visible=false;render()}
+function render(){
+ $('nav').innerHTML=['Overview','Studio','Preferences','Guide'].map(k=>'<button class="'+(tab===k?'sel':'')+'" onclick="nav(\''+k+'\')">'+icon(k)+k+'</button>').join('')
+ let locked=s.Locked,active=!!s.Peer,net=(s.Addresses||[]),label=locked?(active?'Connected · Pairing locked':'Pairing locked'):active?'Connected':net.length?'Ready to pair':'Waiting for network'
+ const lock='<button class="primary" onclick="'+(locked&&s.Password?"ask(true)":"act(\'Lock\')")+'">'+icon('lock')+(locked?'Unlock':'Lock pairing')+'</button>'
+ const info='<article><div class="row spread"><h2>Connection details</h2><button class="ghost" style="margin-bottom:15px" onclick="nav(\'Guide\')">How to pair</button></div>'+
+ entry('wifi',net.join('  ·  ')||'Network unavailable','Local address · Wi-Fi or USB tethering')+entry('shield',s.ID.match(/.{1,4}/g).join(' '),'PC ID · Check this on your phone')+
+ '<div class="row key spread"><div><p>'+(s.Password?'Access password':'Session PIN')+'</p><b class="mono">'+(locked?'Locked':s.Password?'••••••••':visible?esc(s.Pin.slice(0,4)+' '+s.Pin.slice(4)):'•••• ••••')+'</b></div>'+(!locked&&!s.Password?'<button class="ghost" onclick="visible=!visible;render()">'+icon('eye')+(visible?'Hide':'Show')+'</button>':!locked?'<button class="ghost" onclick="ask(false)">Change</button>':'')+'</div></article>'
+ let text='<section class="hero">'+art+'<div><span class="pill '+(locked?'warn':'')+'">'+label+'</span><h1>'+esc(s.Name)+'</h1><p>'+esc(locked?(active?'Your phone stays connected. New connections are blocked.':'Unlock pairing to connect a phone.'):active?'Phone connected · '+s.Peer:'Open PC Remote on your phone and select this computer.')+'</p><div class="row">'+lock+(active?'<button onclick="act(\'Disconnect\')">Disconnect</button>':!locked?'<button onclick="ask(false)">'+(s.Password?'Change':'Set')+' password</button>':'')+'</div></div></section>'+
+ '<div class="below">'+info+'<article><h2>Quick settings</h2>'+start()+sync()+apps()+'</article></div>'
+ if(tab==='Preferences')text='<h1 class="title">Preferences</h1><div class="below"><article><h2>Access</h2>'+entry('lock',s.Password?'Custom password':'Session PIN',s.Password?'Saved for this Windows account':'Changes when you reopen the receiver',locked?lock:'<button onclick="ask(false)">'+(s.Password?'Change':'Set password')+'</button>')+toggle('Discover','Nearby discovery','Advertise only the PC name and ID','wifi')+toggle('BootLock','Start locked','Require unlocking after launch','shield')+'</article><article><h2>On this PC</h2>'+start()+sync()+apps()+'</article></div>'
+ if(tab==='Guide')text='<h1 class="title">Connect your phone</h1><div class="below"><article class="steps"><h2>Wi-Fi or USB</h2>'+entry('','Choose a private network','Join the same Wi-Fi, or connect a USB data cable and turn on USB tethering on Android.')+entry('','Find your PC','Open Connections in PC Remote. Tap the computer that appears. If discovery is off, enter the address and ID manually.')+entry('','Confirm the ID','Match the ID on both screens before entering the password or session PIN.')+entry('','Lock pairing to block new connections',s.Windows?'Your phone stays connected. Close the window to hide it in the tray. Choose Quit to exit.':'Your phone stays connected. Keep the receiver running while you work.')+'</article>'+info+'</div>'
+ if(tab==='Studio')text=studio16Page()
+ if(tab==='Overview'&&active&&s.Pad?.Mode){
+  const ctl=s.Pad.Mode==='Xbox 360'||s.Pad.Mode==='Gamepad'
+  const prompt=ctl?(s.Windows?'Check buttons in joy.cpl':'Controller active'):'Focus the game · A = Space · Start = Enter · B = Esc'
+  const line='<div class="pad17"><div><b>Gamepad · '+esc(s.Pad.Mode)+'</b><p>'+prompt+'</p></div><strong>'+esc(s.Pad.Last||'Move the stick')+'</strong><span>'+Number(s.Pad.Reports)+' reports</span></div>'
+  text=text.replace('<div class="below">',line+'<div class="below">')
+ }
+ $('#root').innerHTML=(s.Issue?'<div class="note">'+esc(s.Issue)+'</div>':'')+text
+ $('footer').innerHTML=icon('shield')+'Private network · TLS pairing <span class="grow"></span>Windows x64 &nbsp; / &nbsp; v1.9.0'
+ update16()
+}
+function ask(unlock){
+ $('.pop').innerHTML='<article><h2>'+(unlock?'Unlock pairing':s.Password?'Change password':'Set a password')+'</h2><p>'+(unlock?'Use your receiver password.':'Choose 10–64 characters. Use a password unique to this receiver.')+'</p>'+(s.Password?'<input id="old" type="password" autocomplete="off" placeholder="Current password">':'')+(unlock?'':'<input id="pass" type="password" placeholder="New password" autocomplete="new-password"><input id="confirm" type="password" placeholder="Repeat password" autocomplete="new-password"><p>Saving will disconnect the current phone.</p>')+'<p class="error"></p><div class="row"><button onclick="dismiss()">Cancel</button><button class="primary" id="save">'+(unlock?'Unlock':'Save password')+'</button></div></article>'
+ $('.pop input').focus();$('#save').onclick=()=>{if(!unlock&&$('#pass').value!==$('#confirm').value){$('.error').textContent='Passwords do not match.';return}act(unlock?'Unlock':'Password',$('#old')?.value||'',$('#pass')?.value||'')}
+}
+function dismiss(){$('.pop').replaceChildren()}
+document.onkeydown=e=>{if(e.key==='Escape'&&s.Welcomed!==false)dismiss();if(e.key==='Enter'&&e.target.matches('.pop input'))$('#save').click()}
+async function act(k='',v='',p=''){
+ try{let r=await window.receiver(session16,k,v,p)
+ if(k&&r.Error){if($('.error'))$('.error').textContent=r.Error;else alert(r.Error);return}
+ if(k)dismiss()
+ if(s.Locked!==r.Locked||s.Pin!==r.Pin)visible=false
+ s=r;let next=JSON.stringify(s);if(next!==prev||k){prev=next;render()}
+ if(s.Welcomed===false&&!$('.pop').children.length){
+ $('.pop').innerHTML=`<article><h2>Ready when you sign in</h2><p>Open PC Remote minimized at Windows sign-in? Keep the app in its current folder for this to work. Change this any time in Preferences.</p><br><p>Nearby discovery and media sync start enabled. App profiles are optional. You can change what your paired phone sees in Quick settings.</p><div class="row"><button onclick="act('Skip')">Not now</button><button class="primary" onclick="act('Welcome')">Start with Windows</button></div></article>`
+ }
+ }catch(e){$('footer').textContent='Receiver unavailable. Reopen PC Remote.'}
+}
+function paintFrame(data,canvas,report){
+ if(!canvas||!data||data.length<12)return
+ const header=atob(data.slice(0,8))
+ const b=i=>header.charCodeAt(i)
+ const img=new Image(),turn=b(0)%4,flip=b(1),light=b(2),soft=b(3),following=b(4)
+ img.onload=()=>{
+  if(!canvas.isConnected)return
+  const w=img.naturalWidth,h=img.naturalHeight
+  if(w*h>2073600)return
+  const cw=turn%2?h:w,ch=turn%2?w:h
+  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
+  const ctx=canvas.getContext('2d',{alpha:false})
+  ctx.save();ctx.translate(cw/2,ch/2);ctx.scale(flip?-1:1,1);ctx.rotate(Math.PI*.5*turn)
+  const base='brightness('+light+'%) contrast(105%) saturate(105%)'
+  ctx.filter=base;ctx.drawImage(img,-w/2,-h/2)
+  if(soft>0){ctx.filter=base+' blur('+Math.max(1,w/500)+'px)';ctx.globalAlpha=Math.min(0.8,soft/125);ctx.drawImage(img,-w/2,-h/2)}
+  ctx.restore()
+  canvas.hidden=false;report?.(cw,ch,following)
+ }
+ img.src='data:image/jpeg;base64,'+btoa(atob(data).slice(5))
+}
+
+let monitor16=null,playTime16=0,reading16=false,quiet16=false
+function mute16(){
+ const ctx=monitor16
+ monitor16=null;playTime16=0
+ if(ctx)ctx.close().catch(()=>{})
+}
+async function listen16(){
+ if(monitor16){mute16();render();return}
+ if(tab!=='Studio'||!(s.Studio?.Flags&2)||s.Studio?.Cable||(s.Studio?.Flags&4))return
+ try{
+  monitor16=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'})
+  await monitor16.resume()
+ }catch(e){mute16();alert('Audio output could not start. Check the desktop sound settings.')}
+ render()
+}
+function samples16(data){
+ const ctx=monitor16
+ if(!data)return
+ const pcm=new Int16Array(Uint8Array.from(atob(data),v=>v.charCodeAt(0)).buffer)
+ const a=new Float32Array(pcm.length)
+ let level=0
+ for(let i=0;i<pcm.length;i++){a[i]=pcm[i]/32768;level=Math.max(level,Math.abs(a[i]))}
+ if($('#level16'))$('#level16').style.width=Math.min(100,level*150)+'%'
+ if(!ctx||ctx.state!=='running')return;const buf=ctx.createBuffer(1,pcm.length,48000);buf.getChannelData(0).set(a);const src=ctx.createBufferSource()
+ src.buffer=buf;src.connect(ctx.destination)
+ const now=ctx.currentTime
+ if(playTime16>now+.25)return
+ if(playTime16<now)playTime16=now+.068
+ src.start(playTime16);playTime16+=buf.duration
+}
+function clean16(on){
+ document.body.classList.toggle('clean16',!!on)
+}
+function copyObs17(){
+ const el=$('#obsUrl');if(!el)return
+ el.focus();el.select()
+ try{if(document.execCommand('copy')){$('#copy17').textContent='Copied';return}}catch(e){}
+ $('#copy17').textContent='Select & copy'
+}
+function studio16Page(){
+ const u=s.Studio||{},flags=u.Flags||0,cam=flags&1,mic=flags&2,requested=flags&4,mirror=u.Mirror,feed=!!u.Broadcast,cable=!!u.Cable
+ const installed=s.Windows&&s.CameraInstalled,native=u.NativeCamera,busy=u.Starting,web=u.WebMic,driver=u.NativeMic,app18=s.Windows&&typeof s.MicInstalled==='boolean'
+ const camMsg=u.CameraError||(busy?'Starting Windows camera…':native?u.Viewing?'Delivering video · 1280 × 720':'Choose PC Remote Camera in your video app.':installed?'Use this camera in Windows apps.':s.Windows11?'Run PC Remote Setup to add the camera.':'Use OBS for video calls on this system.')
+ const camBtn=installed?`<button class="${native||busy?'':'primary'}" onclick="act('NativeCamera')" ${cam?'':'disabled'}>${busy?'Cancel':native?'Stop camera output':'Use as camera'}</button>`:''
+ const webMsg=u.MicError||(driver?'Choose PC Remote Microphone in your call.':web?u.WebLive?'Phone mic is connected to the selected browser tab.':'Click the PC Remote extension in the meeting tab within 3 minutes.':cable?'Select CABLE Output in your meeting.':!mic?'Open Pro → Mic on your phone and tap Start mic.':s.MicInstalled?'Use your phone as a Windows microphone.':'For Meet or Zoom in Chrome or Edge, enable Web mic. System mic requires a signed driver.')
+ const webUI=app18?`<div class="row actions17">
+ ${s.MicInstalled?`<button class="${driver?'':'primary'}" onclick="mute16();act('NativeMic')" ${mic?'':'disabled'}>${driver?'Stop system mic':'Use as microphone'}</button>`:''}
+ <button class="${web||s.MicInstalled?'':'primary'}" onclick="mute16();act('WebMic')" ${mic?'':'disabled'}>${web?'Stop web mic':'Enable web mic'}</button>
+ ${!driver&&!web&&!requested&&!cable?`<button class="ghost" onclick="listen16()" ${mic?'':'disabled'}>${monitor16?'Stop listening':'Listen'}</button>`:''}</div>
+ <details class="setup18"><summary>Set up web mic</summary><p>Open Chrome or Edge → Extensions → Manage extensions. Enable Developer mode. Choose Load unpacked and select the WebMic folder. Reload the meeting tab. Enable Web mic here, then click the extension before joining. It replaces new audio requests only on that tab.</p><button class="ghost" onclick="act('OpenWebFolder')">Show WebMic folder</button></details>
+ <button class="ghost" onclick="mute16();act('Cable')" ${mic?'':'disabled'}>${cable?'Stop VB-CABLE':'Use VB-CABLE instead'}</button>`:''
+ const phone=s.Peer?'Connected · '+esc(s.Peer):'Waiting for a phone'
+ const sound=mirror?'Streaming system playback to your phone.':requested?'Share PC audio including notifications. Use headphones to prevent echo.':'Tap Speaker on the phone, then Start PC sound.'
+ if(!mic||requested||cable||web||driver)mute16()
+ const header=(k,t,live)=>'<h2 class="ch17">'+(k==='Studio'?icon(k):k==='music'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>')+' '+t+(live?'<i title="Receiving"></i>':'')+'</h2>'
+ const help=feed?`<div class="obs17"><b>Private OBS link</b><div class="row"><input aria-label="Private OBS link" readonly id="obsUrl" onclick="this.select()" value="${esc(s.CameraURL||'')}"><button class="ghost" id="copy17" onclick="copyObs17()">Copy link</button></div>
+ <p>OBS Studio → Sources → + → Browser. Paste the link. Set 1280 × 720 for landscape or 720 × 1280 for portrait. Select Start Virtual Camera, then OBS Virtual Camera in your call. Keep the link private.</p></div>`:'<p>For Meet or Zoom, use OBS Studio and its virtual camera.</p>'
+ const m=u.MicError||(mic?(cable?'Sending to CABLE Output. Select it as your microphone in the meeting.':s.Windows?'Install VB-CABLE once. In Meet or Zoom, choose CABLE Output. Keep your usual speakers as the default output.':'Use headphones to monitor your phone mic.'):'Tap Mic on the phone, then Start mic.')
+ return `<div class="row spread stageHead"><h1>Studio</h1><span class="pill ${s.Peer?'':'warn'}">${phone}</span></div>
+ <div class="stage16">
+ <article class="view16"><div class="row spread">${header('Studio','Phone camera',cam)}${cam?'<button class="ghost" onclick="clean16(true)">Clean view</button>':'<span class="hint">Off</span>'}</div>
+ <div class="screen16" ondblclick="clean16(false)"><div>${icon('Studio')}<h3>${cam?'Opening camera…':'No camera feed'}</h3><p>${cam?'Waiting for the first frame.':'On your phone, open Pro → Camera and tap Start camera.'}</p></div>
+ ${cam?'<canvas id="desktop16" hidden></canvas>':''}</div>
+ <div class="row spread actions17"><p id="details16">${cam?'Esc exits clean view':'Choose a lens on your phone.'}</p>
+ ${camBtn}</div><p class="state18">${esc(camMsg)}</p><div class="row actions17"><button class="${feed||installed?'ghost':'primary'}" onclick="act('CameraOutput')" ${cam?'':'disabled'}>${feed?'Stop OBS feed':'Connect OBS'}</button></div>${feed||!installed?help:''}</article>
+ <div class="audio16">
+ <article>${header('music','Phone microphone',mic)}<p>${esc(app18?webMsg:m)}</p>
+ <div class="meter16"><i id="level16"></i></div>
+ ${app18?webUI:`<div class="row actions17">${s.Windows?`<button class="${cable?'':'primary'}" onclick="mute16();act('Cable')" ${mic?'':'disabled'}>${cable?'Stop mic output':'Use as microphone'}</button>`:''}
+ ${!cable&&!requested?`<button onclick="listen16()" class="ghost" ${mic?'':'disabled'}>${monitor16?'Stop listening':'Listen'}</button>`:''}</div>`}</article>
+ ${s.Windows?`<article>${header('power','Phone speaker',mirror)}<p>${esc(u.Issue||sound)}</p><button class="${mirror?'':'primary'}" onclick="act('Listen')" ${requested?'':'disabled'}>${mirror?'Stop sharing':'Share PC sound'}</button></article>`:''}</div></div>
+ <div class="note16">${icon('shield')}<p>Leaving Studio on your phone stops all streams. PC Remote does not save recordings.</p>${(web||driver||native||busy||feed||mirror||cable)?'<button onclick="mute16();act(\'StopOutputs\')">Stop outputs</button>':''}</div>`
+}
+function update16(){
+ const f=s.Studio?.Flags||0
+ if(tab!=='Studio'||!s.Peer||!(f&2)||s.Studio?.WebMic||s.Studio?.NativeMic||s.Studio?.Cable||f&4)mute16()
+ if(tab!=='Studio'||!(f&1))clean16(false)
+ if(tab!=='Studio'&&s.Peer&&f){
+  const badge=document.createElement('div')
+  badge.className='row spread note16 alert16'
+  const title=s.Studio?.Mirror?'PC audio is being shared':f&4?'PC sound requested':'Phone stream active'
+  badge.innerHTML='<b>'+title+'</b><button class="ghost" onclick="nav(\'Studio\')">Open Studio</button>'
+  $('#root').prepend(badge)
+ }
+ if(s.Windows)$('footer').insertAdjacentHTML('beforeend','<button class="ghost" onclick="act(\'Hide\')">Hide to tray</button><button class="ghost" onclick="act(\'Quit\')">Quit</button>')
+}
+async function preview16(){
+ if(reading16||quiet16||tab!=='Studio'||!s.Peer||!(s.Studio?.Flags&3))return
+ reading16=true
+ try{
+  const canvas=$('#desktop16'),who=s.Peer
+  const p=window.preview?await window.preview(session16):await window.receiver(session16,'Frame','','')
+  if(tab!=='Studio'||s.Peer!==who||quiet16)return
+  if(p.Flags&2)samples16(p.Mic);else if(monitor16)mute16()
+  if(canvas&&p.Flags&1&&p.Frame)paintFrame(p.Frame,canvas,(w,h,t)=>{$('#details16').textContent=w+' × '+h+(t?' · Face tracking':'')+' · Esc exits clean view'})
+  if(!(p.Flags&1)&&canvas)canvas.hidden=true
+ }catch(e){if($('#details16'))$('#details16').textContent='Waiting for your phone…'}
+ finally{reading16=false}
+}
+window.addEventListener('keydown',e=>{if(e.key==='Escape')clean16(false)})
+document.addEventListener('visibilitychange',()=>{quiet16=document.hidden;if(quiet16&&monitor16){mute16();render()}})
+setInterval(preview16,45)
+
+act();setInterval(()=>act(),950)
+</script></html>

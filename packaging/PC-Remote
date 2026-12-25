@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "$(uname -m)" in
+  x86_64|amd64) arch=amd64 ; if [ "$(getconf LONG_BIT 2>/dev/null || echo 64)" = "32" ]; then arch=386; fi ;;
+  i?86|x86) arch=386 ;;
+  aarch64|arm64) arch=arm64 ; if [ "$(getconf LONG_BIT 2>/dev/null || echo 64)" = "32" ]; then arch=arm; fi ;;
+  armv7*|armv8l) arch=arm ;;
+  *) echo "Unsupported Linux processor. Use Bluetooth HID from Android." >&2;exit 1 ;;
+esac
+exec "./bin/receiver-$arch"

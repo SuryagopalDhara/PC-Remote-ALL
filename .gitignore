@@ -1,0 +1,15 @@
+.DS_Store
+.vscode/
+.idea/
+.env*
+build/
+*.zip
+*.exe
+*.dll
+*.sys
+*.pem
+*.key
+*.pfx
+*.keystore
+*.jks
+/receiver
